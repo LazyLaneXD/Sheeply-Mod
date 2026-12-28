@@ -3,6 +3,7 @@
   "package": "io.github.lazylanexd.sheeply.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": ["PlayerEntityMixin"],
+  "client": ["MinecraftClientMixin"],
   "injectors": {
     "defaultRequire": 1
   }

@@ -9,6 +9,7 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.particle.ParticleTypes;
+import net.minecraft.tag.FluidTags;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 import org.lwjgl.glfw.GLFW;
@@ -47,12 +48,19 @@ public final class SheeplyClient implements ClientModInitializer {
         ticks++;
         boolean inWater = client.player.isTouchingWater();
         if (inWater && !wasInWater && Sheeply.CONFIG.waterSplash) {
+            BlockPos surface = client.player.getBlockPos();
+            for (int i = 0; i < 4 && world.getFluidState(surface.up()).isIn(FluidTags.WATER); i++) {
+                surface = surface.up();
+            }
+            double splashY = world.getFluidState(surface).isIn(FluidTags.WATER)
+                ? surface.getY() + world.getFluidState(surface).getHeight(world, surface)
+                : client.player.getY() + 0.1;
             for (int i = 0; i < Sheeply.CONFIG.effectDensity * 8; i++) {
                 double angle = world.random.nextDouble() * Math.PI * 2;
                 double radius = world.random.nextDouble() * 0.7;
                 world.addParticle(ParticleTypes.SPLASH,
                     client.player.getX() + Math.cos(angle) * radius,
-                    client.player.getY() + 0.1,
+                    splashY,
                     client.player.getZ() + Math.sin(angle) * radius,
                     Math.cos(angle) * 0.12, 0.1 + world.random.nextDouble() * 0.15,
                     Math.sin(angle) * 0.12);
@@ -74,6 +82,9 @@ public final class SheeplyClient implements ClientModInitializer {
             for (int i = 0; i < Sheeply.CONFIG.effectDensity * 2; i++) {
                 int x = client.player.getBlockPos().getX() + world.random.nextInt(25) - 12;
                 int z = client.player.getBlockPos().getZ() + world.random.nextInt(25) - 12;
+                if (!world.isChunkLoaded(x >> 4, z >> 4)) {
+                    continue;
+                }
                 int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
                 BlockPos pos = new BlockPos(x, y, z);
                 if (Math.abs(y - client.player.getY()) < 12 && world.hasRain(pos)) {

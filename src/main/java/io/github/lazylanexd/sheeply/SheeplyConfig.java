@@ -16,7 +16,7 @@ public final class SheeplyConfig {
     public boolean waterSplash = true;
     public boolean waterMovement = true;
     public boolean rainSplash = true;
-    public boolean noAttackCooldown = true;
+    public volatile boolean noAttackCooldown = true;
     public int effectDensity = 3;
 
     public void load() {
