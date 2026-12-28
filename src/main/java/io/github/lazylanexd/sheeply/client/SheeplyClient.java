@@ -75,12 +75,13 @@ public final class SheeplyClient implements ClientModInitializer {
             for (int i = 0; i < Sheeply.CONFIG.effectDensity * 8; i++) {
                 double angle = world.random.nextDouble() * Math.PI * 2;
                 double radius = world.random.nextDouble() * 0.7;
+                // Vanilla splash particles use the horizontal velocity only when Y velocity is zero.
                 world.addParticle(ParticleTypes.SPLASH,
                     client.player.getX() + Math.cos(angle) * radius,
                     splashY,
                     client.player.getZ() + Math.sin(angle) * radius,
                     Math.cos(angle) * 0.12 * particleSpeed,
-                    (0.1 + world.random.nextDouble() * 0.15) * particleSpeed,
+                    0,
                     Math.sin(angle) * 0.12 * particleSpeed);
             }
         }
