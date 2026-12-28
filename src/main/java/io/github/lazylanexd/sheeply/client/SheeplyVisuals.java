@@ -22,7 +22,11 @@ import org.lwjgl.opengl.GL11;
 
 public final class SheeplyVisuals {
     private final List<BlockPos> wetSurfaces = new ArrayList<>();
+    private final List<BlockPos> pendingSurfaces = new ArrayList<>();
     private ClientWorld world;
+    private BlockPos scanCenter;
+    private int scanRadius;
+    private int scanX;
     private float wetness;
     private int ticks;
 
@@ -32,6 +36,8 @@ public final class SheeplyVisuals {
             wetness = 0;
             ticks = 0;
             wetSurfaces.clear();
+            pendingSurfaces.clear();
+            scanCenter = null;
         }
         if (world == null || client.player == null) {
             return;
@@ -41,33 +47,41 @@ public final class SheeplyVisuals {
         wetness = Math.max(0, Math.min(1, wetness + (world.isRaining() ? step : -step)));
         if (!Sheeply.CONFIG.wetGround || wetness <= 0) {
             wetSurfaces.clear();
+            pendingSurfaces.clear();
+            scanCenter = null;
             return;
         }
-        if (ticks % 20 != 1) {
+        if (scanCenter == null && ticks % 20 == 1) {
+            scanCenter = client.player.getBlockPos();
+            scanRadius = 3 + Sheeply.CONFIG.effectDensity;
+            scanX = scanCenter.getX() - scanRadius;
+            pendingSurfaces.clear();
+        }
+        if (scanCenter == null) {
             return;
         }
-        wetSurfaces.clear();
-        BlockPos player = client.player.getBlockPos();
-        int radius = 3 + Sheeply.CONFIG.effectDensity;
-        for (int x = player.getX() - radius; x <= player.getX() + radius; x++) {
-            for (int z = player.getZ() - radius; z <= player.getZ() + radius; z++) {
-                if (!world.isChunkLoaded(x >> 4, z >> 4)) {
-                    continue;
-                }
-                int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, x, z);
-                BlockPos top = new BlockPos(x, y, z);
-                BlockPos block = top.down();
-                Biome biome = world.getBiome(top);
-                if (Math.abs(y - player.getY()) > 8 || !world.isSkyVisible(top)
-                        || biome.getPrecipitation() != Biome.Precipitation.RAIN
-                        || biome.getTemperature(top) < 0.15F) {
-                    continue;
-                }
-                BlockState state = world.getBlockState(block);
-                if (state.getFluidState().isEmpty() && state.isFullCube(world, block)) {
-                    wetSurfaces.add(top);
-                }
+        for (int z = scanCenter.getZ() - scanRadius; z <= scanCenter.getZ() + scanRadius; z++) {
+            if (!world.isChunkLoaded(scanX >> 4, z >> 4)) {
+                continue;
             }
+            int y = world.getTopY(Heightmap.Type.MOTION_BLOCKING, scanX, z);
+            BlockPos top = new BlockPos(scanX, y, z);
+            BlockPos block = top.down();
+            Biome biome = world.getBiome(top);
+            if (Math.abs(y - scanCenter.getY()) > 8 || !world.isSkyVisible(top)
+                    || biome.getPrecipitation() != Biome.Precipitation.RAIN
+                    || biome.getTemperature(top) < 0.15F) {
+                continue;
+            }
+            BlockState state = world.getBlockState(block);
+            if (state.getFluidState().isEmpty() && state.isFullCube(world, block)) {
+                pendingSurfaces.add(top);
+            }
+        }
+        if (++scanX > scanCenter.getX() + scanRadius) {
+            wetSurfaces.clear();
+            wetSurfaces.addAll(pendingSurfaces);
+            scanCenter = null;
         }
     }
 
