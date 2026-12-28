@@ -60,22 +60,33 @@ public final class SheeplySettingsScreen extends Screen {
             button.setMessage(number("Effect density", Sheeply.CONFIG.effectDensity));
             Sheeply.CONFIG.save();
         }));
-        addButton(new ButtonWidget(right, y + 72, buttonWidth, 20, number("Visual strength", Sheeply.CONFIG.visualStrength), button -> {
-            Sheeply.CONFIG.visualStrength = Sheeply.CONFIG.visualStrength % 5 + 1;
-            button.setMessage(number("Visual strength", Sheeply.CONFIG.visualStrength));
+        addButton(new ButtonWidget(right, y + 72, buttonWidth, 20, number("Wetness strength", Sheeply.CONFIG.wetGroundStrength), button -> {
+            Sheeply.CONFIG.wetGroundStrength = Sheeply.CONFIG.wetGroundStrength % 5 + 1;
+            button.setMessage(number("Wetness strength", Sheeply.CONFIG.wetGroundStrength));
             Sheeply.CONFIG.save();
         }));
-        addButton(new ButtonWidget(right, y + 96, buttonWidth, 20, number("Animation speed", Sheeply.CONFIG.animationSpeed), button -> {
+        addButton(new ButtonWidget(right, y + 96, buttonWidth, 20, number("Sun ray strength", Sheeply.CONFIG.sunRayStrength), button -> {
+            Sheeply.CONFIG.sunRayStrength = Sheeply.CONFIG.sunRayStrength % 5 + 1;
+            button.setMessage(number("Sun ray strength", Sheeply.CONFIG.sunRayStrength));
+            Sheeply.CONFIG.save();
+        }));
+        addButton(new ButtonWidget(left, y + 120, buttonWidth, 20, wettingLabel(), button -> {
+            Sheeply.CONFIG.wettingSeconds = Sheeply.CONFIG.wettingSeconds >= 120
+                ? 5 : Math.min(120, Sheeply.CONFIG.wettingSeconds + 5);
+            button.setMessage(wettingLabel());
+            Sheeply.CONFIG.save();
+        }));
+        addButton(new ButtonWidget(right, y + 120, buttonWidth, 20, number("Particle speed", Sheeply.CONFIG.particleSpeed), button -> {
+            Sheeply.CONFIG.particleSpeed = Sheeply.CONFIG.particleSpeed % 5 + 1;
+            button.setMessage(number("Particle speed", Sheeply.CONFIG.particleSpeed));
+            Sheeply.CONFIG.save();
+        }));
+        addButton(new ButtonWidget(left, y + 144, buttonWidth, 20, number("Animation speed", Sheeply.CONFIG.animationSpeed), button -> {
             Sheeply.CONFIG.animationSpeed = Sheeply.CONFIG.animationSpeed % 5 + 1;
             button.setMessage(number("Animation speed", Sheeply.CONFIG.animationSpeed));
             Sheeply.CONFIG.save();
         }));
-        addButton(new ButtonWidget(left, y + 120, buttonWidth, 20, wettingLabel(), button -> {
-            Sheeply.CONFIG.wettingSeconds = Sheeply.CONFIG.wettingSeconds >= 120 ? 5 : Sheeply.CONFIG.wettingSeconds + 5;
-            button.setMessage(wettingLabel());
-            Sheeply.CONFIG.save();
-        }));
-        addButton(new ButtonWidget(right, y + 120, buttonWidth, 20, new LiteralText("Done"),
+        addButton(new ButtonWidget(right, y + 144, buttonWidth, 20, new LiteralText("Done"),
             button -> client.openScreen(parent)));
     }
 

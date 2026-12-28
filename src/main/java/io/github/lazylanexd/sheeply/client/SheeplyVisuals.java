@@ -107,7 +107,7 @@ public final class SheeplyVisuals {
         startTranslucent();
         BufferBuilder buffer = Tessellator.getInstance().getBuffer();
         buffer.begin(GL11.GL_QUADS, VertexFormats.POSITION_COLOR);
-        float alpha = wetness * Sheeply.CONFIG.visualStrength * 0.035F;
+        float alpha = wetness * Sheeply.CONFIG.wetGroundStrength * 0.035F;
         for (BlockPos pos : wetSurfaces) {
             float x = pos.getX(), y = pos.getY() + 0.005F, z = pos.getZ();
             buffer.vertex(matrix, x, y, z).color(0.65F, 0.75F, 0.85F, alpha).next();
@@ -135,7 +135,7 @@ public final class SheeplyVisuals {
         startTranslucent();
         BufferBuilder buffer = Tessellator.getInstance().getBuffer();
         buffer.begin(GL11.GL_TRIANGLES, VertexFormats.POSITION_COLOR);
-        float alpha = strength * Sheeply.CONFIG.visualStrength * 0.025F;
+        float alpha = strength * Sheeply.CONFIG.sunRayStrength * 0.025F;
         for (int i = 0; i < 16; i++) {
             double direction = i * Math.PI / 8;
             float cx = (float) Math.cos(direction), cz = (float) Math.sin(direction);

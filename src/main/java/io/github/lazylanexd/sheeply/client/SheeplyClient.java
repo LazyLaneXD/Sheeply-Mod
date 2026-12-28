@@ -63,6 +63,7 @@ public final class SheeplyClient implements ClientModInitializer {
         }
         ticks++;
         boolean inWater = client.player.isTouchingWater();
+        double particleSpeed = Sheeply.CONFIG.particleSpeed / 3.0;
         if (inWater && !wasInWater && Sheeply.CONFIG.waterSplash) {
             BlockPos surface = client.player.getBlockPos();
             for (int i = 0; i < 4 && world.getFluidState(surface.up()).isIn(FluidTags.WATER); i++) {
@@ -78,8 +79,9 @@ public final class SheeplyClient implements ClientModInitializer {
                     client.player.getX() + Math.cos(angle) * radius,
                     splashY,
                     client.player.getZ() + Math.sin(angle) * radius,
-                    Math.cos(angle) * 0.12, 0.1 + world.random.nextDouble() * 0.15,
-                    Math.sin(angle) * 0.12);
+                    Math.cos(angle) * 0.12 * particleSpeed,
+                    (0.1 + world.random.nextDouble() * 0.15) * particleSpeed,
+                    Math.sin(angle) * 0.12 * particleSpeed);
             }
         }
         if (inWater && Sheeply.CONFIG.waterMovement && ticks % 4 == 0
@@ -90,7 +92,7 @@ public final class SheeplyClient implements ClientModInitializer {
                     client.player.getX() + (world.random.nextDouble() - 0.5) * 0.6,
                     client.player.getY() + 0.2,
                     client.player.getZ() + (world.random.nextDouble() - 0.5) * 0.6,
-                    0, 0.03, 0);
+                    0, 0.03 * particleSpeed, 0);
             }
         }
         wasInWater = inWater;

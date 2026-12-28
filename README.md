@@ -3,15 +3,16 @@
 Sheeply is a Fabric mod for Minecraft 1.16.5. It adds configurable water-entry
 splashes, underwater movement bubbles, rain splashes, a wet-ground sheen, sun
 rays, and a subtle player breathing animation. Press **N** in-game to open the
-settings. Effects can be disabled individually; density, visual strength,
-wetting time, and animation speed are adjustable. Settings are saved in
-`config/sheeply.properties`.
+settings. Effects can be disabled individually; particle density and water
+particle speed, wet-ground and sun-ray strength, wetting time, and animation
+speed are adjustable. Settings are saved in `config/sheeply.properties`.
 
 The sheen builds up over 35 seconds by default and fades when the rain stops.
 It is a lightweight overlay on nearby, rain-exposed full blocks, not a physical
 water simulation or reflective shader. The rays are a translucent sky effect,
 not volumetric lighting. Higher density increases the number of nearby blocks
 and particles processed; lower it or disable effects to reduce their cost.
+Wet-ground surface checks are spread across client ticks to reduce spikes.
 
 The optional no-attack-cooldown setting removes the attack-strength recharge and
 the delay after a missed attack. In singleplayer it applies to the integrated

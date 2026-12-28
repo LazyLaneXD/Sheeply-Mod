@@ -21,7 +21,9 @@ public final class SheeplyConfig {
     public boolean playerAnimation = true;
     public volatile boolean noAttackCooldown = true;
     public int effectDensity = 3;
-    public int visualStrength = 3;
+    public int wetGroundStrength = 3;
+    public int sunRayStrength = 3;
+    public int particleSpeed = 3;
     public int wettingSeconds = 35;
     public int animationSpeed = 3;
 
@@ -40,7 +42,10 @@ public final class SheeplyConfig {
             playerAnimation = readBoolean(properties, "playerAnimation", playerAnimation);
             noAttackCooldown = readBoolean(properties, "noAttackCooldown", noAttackCooldown);
             effectDensity = readInt(properties, "effectDensity", effectDensity, 1, 5);
-            visualStrength = readInt(properties, "visualStrength", visualStrength, 1, 5);
+            int legacyStrength = readInt(properties, "visualStrength", 3, 1, 5);
+            wetGroundStrength = readInt(properties, "wetGroundStrength", legacyStrength, 1, 5);
+            sunRayStrength = readInt(properties, "sunRayStrength", legacyStrength, 1, 5);
+            particleSpeed = readInt(properties, "particleSpeed", particleSpeed, 1, 5);
             wettingSeconds = readInt(properties, "wettingSeconds", wettingSeconds, 5, 120);
             animationSpeed = readInt(properties, "animationSpeed", animationSpeed, 1, 5);
         } catch (IOException | IllegalArgumentException e) {
@@ -74,7 +79,9 @@ public final class SheeplyConfig {
         properties.setProperty("playerAnimation", Boolean.toString(playerAnimation));
         properties.setProperty("noAttackCooldown", Boolean.toString(noAttackCooldown));
         properties.setProperty("effectDensity", Integer.toString(effectDensity));
-        properties.setProperty("visualStrength", Integer.toString(visualStrength));
+        properties.setProperty("wetGroundStrength", Integer.toString(wetGroundStrength));
+        properties.setProperty("sunRayStrength", Integer.toString(sunRayStrength));
+        properties.setProperty("particleSpeed", Integer.toString(particleSpeed));
         properties.setProperty("wettingSeconds", Integer.toString(wettingSeconds));
         properties.setProperty("animationSpeed", Integer.toString(animationSpeed));
         try {
