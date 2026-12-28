@@ -16,8 +16,14 @@ public final class SheeplyConfig {
     public boolean waterSplash = true;
     public boolean waterMovement = true;
     public boolean rainSplash = true;
+    public boolean wetGround = true;
+    public boolean sunRays = true;
+    public boolean playerAnimation = true;
     public volatile boolean noAttackCooldown = true;
     public int effectDensity = 3;
+    public int visualStrength = 3;
+    public int wettingSeconds = 35;
+    public int animationSpeed = 3;
 
     public void load() {
         if (!Files.isRegularFile(path)) {
@@ -29,15 +35,26 @@ public final class SheeplyConfig {
             waterSplash = readBoolean(properties, "waterSplash", waterSplash);
             waterMovement = readBoolean(properties, "waterMovement", waterMovement);
             rainSplash = readBoolean(properties, "rainSplash", rainSplash);
+            wetGround = readBoolean(properties, "wetGround", wetGround);
+            sunRays = readBoolean(properties, "sunRays", sunRays);
+            playerAnimation = readBoolean(properties, "playerAnimation", playerAnimation);
             noAttackCooldown = readBoolean(properties, "noAttackCooldown", noAttackCooldown);
-            try {
-                effectDensity = Math.max(1, Math.min(5,
-                    Integer.parseInt(properties.getProperty("effectDensity", "3"))));
-            } catch (NumberFormatException e) {
-                LOGGER.warn("Invalid Sheeply effect density; using the default");
-            }
+            effectDensity = readInt(properties, "effectDensity", effectDensity, 1, 5);
+            visualStrength = readInt(properties, "visualStrength", visualStrength, 1, 5);
+            wettingSeconds = readInt(properties, "wettingSeconds", wettingSeconds, 5, 120);
+            animationSpeed = readInt(properties, "animationSpeed", animationSpeed, 1, 5);
         } catch (IOException | IllegalArgumentException e) {
             LOGGER.warn("Could not read Sheeply settings from {}", path, e);
+        }
+    }
+
+    private int readInt(Properties properties, String key, int fallback, int min, int max) {
+        try {
+            return Math.max(min, Math.min(max, Integer.parseInt(
+                properties.getProperty(key, Integer.toString(fallback)))));
+        } catch (NumberFormatException e) {
+            LOGGER.warn("Invalid Sheeply setting {}; using {}", key, fallback);
+            return fallback;
         }
     }
 
@@ -52,8 +69,14 @@ public final class SheeplyConfig {
         properties.setProperty("waterSplash", Boolean.toString(waterSplash));
         properties.setProperty("waterMovement", Boolean.toString(waterMovement));
         properties.setProperty("rainSplash", Boolean.toString(rainSplash));
+        properties.setProperty("wetGround", Boolean.toString(wetGround));
+        properties.setProperty("sunRays", Boolean.toString(sunRays));
+        properties.setProperty("playerAnimation", Boolean.toString(playerAnimation));
         properties.setProperty("noAttackCooldown", Boolean.toString(noAttackCooldown));
         properties.setProperty("effectDensity", Integer.toString(effectDensity));
+        properties.setProperty("visualStrength", Integer.toString(visualStrength));
+        properties.setProperty("wettingSeconds", Integer.toString(wettingSeconds));
+        properties.setProperty("animationSpeed", Integer.toString(animationSpeed));
         try {
             Files.createDirectories(path.getParent());
             try (OutputStream output = Files.newOutputStream(path)) {

@@ -4,6 +4,7 @@ import io.github.lazylanexd.sheeply.Sheeply;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
@@ -21,6 +22,9 @@ public final class SheeplyClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        SheeplyVisuals visuals = new SheeplyVisuals();
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(context ->
+            runSheeplyEffect(() -> visuals.render(context)));
         KeyBinding settings = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.sheeply.settings", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, "key.categories.sheeply"));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -29,8 +33,20 @@ public final class SheeplyClient implements ClientModInitializer {
                     client.openScreen(new SheeplySettingsScreen(null));
                 }
             }
-            tickEffects(client);
+            runSheeplyEffect(() -> {
+                tickEffects(client);
+                visuals.tick(client);
+            });
         });
+    }
+
+    private static void runSheeplyEffect(Runnable effect) {
+        try {
+            effect.run();
+        } catch (RuntimeException cause) {
+            throw new IllegalStateException(
+                "Sheeply effect failed. Mod isn’t friendly enough with Sheeply may be a cause; see the original error.", cause);
+        }
     }
 
     private void tickEffects(MinecraftClient client) {
