@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "sheeply",
+  "version": "1.0.0",
+  "name": "Sheeply",
+  "description": "Configurable water and weather effects for Minecraft 1.16.5.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.lazylanexd.sheeply.Sheeply"],
+    "client": ["io.github.lazylanexd.sheeply.client.SheeplyClient"]
+  },
+  "mixins": ["sheeply.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "fabric": "*",
+    "minecraft": "1.16.5",
+    "java": ">=8"
+  }
+}
