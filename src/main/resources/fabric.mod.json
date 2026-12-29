@@ -3,6 +3,7 @@
   "id": "sheeply",
   "version": "1.0.0",
   "name": "Sheeply",
+  "icon": "assets/sheeply/icon.png",
   "description": "Configurable water and weather effects for Minecraft 1.16.5.",
   "environment": "*",
   "entrypoints": {

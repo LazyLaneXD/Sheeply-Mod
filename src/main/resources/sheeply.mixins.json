@@ -2,8 +2,8 @@
   "required": true,
   "package": "io.github.lazylanexd.sheeply.mixin",
   "compatibilityLevel": "JAVA_8",
-  "mixins": ["PlayerEntityMixin"],
-  "client": ["MinecraftClientMixin", "PlayerEntityModelMixin"],
+  "mixins": ["PlayerEntityMixin", "LivingEntityClimbMixin", "HorseSwimmingMixin", "ItemFireBufferMixin", "ItemMergeInvoker", "MinecartSpeedMixin", "MiningPickupMixin", "BoatTurningMixin"],
+  "client": ["MinecraftClientMixin", "PlayerEntityModelMixin", "LightmapAdjustmentMixin", "SmartOutlineMixin", "CameraSmoothingMixin", "SoundDuckingMixin", "ReachAroundMixin"],
   "injectors": {
     "defaultRequire": 1
   }

@@ -20,6 +20,39 @@ server. In multiplayer, the server controls combat damage: install Sheeply on
 the server and configure its own `config/sheeply.properties` as well. Existing
 damage immunity and other server rules still apply.
 
+## Vanilla tweaks
+
+The following experimental tweaks use `config/sheeply-vanilla.properties`,
+created on first launch. Changes take effect after restarting the game or
+server. For multiplayer, install Sheeply on the server and clients and keep
+the climbing setting consistent.
+
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `adaptiveEyes` | `true` | Gradually increases lightmap gamma in darkness without exceeding vanilla's maximum. |
+| `eyeAdjustmentPercent` | `20` | Maximum gamma increase, from 0 to 30 percent. |
+| `smartOutline` | `true` | Lightens the targeted outline for common interactable blocks and ores in low light. |
+| `smoothThirdPersonCamera` | `true` | Eases the third-person camera back out after an obstruction clears. |
+| `soundDucking` | `true` | Gradually reduces repeated nearby rain, portal, piston, water and villager ambient sounds. |
+| `soundDuckingPercent` | `30` | Maximum reduction, from 0 to 50 percent. |
+| `fastLadderSlide` | `true` | Sneak while climbing to slide down; scaffolding retains vanilla behavior. |
+| `reachAroundPlacement` | `true` | While sneaking, aim down at the far edge of the full block underfoot to place against its side. |
+| `itemFireBuffer` | `true` | Protects a dropped item briefly after its first fire damage. |
+| `itemFireBufferTicks` | `60` | Protection duration, from 0 to 200 ticks. |
+| `miningPickupAssist` | `true` | Gently pulls nearby drops toward the player after mining a block in front of them. |
+| `miningDropClumping` | `true` | Runs vanilla's item-merging checks on nearby drops after mining, with a per-block limit. |
+| `mountedHorseSwimming` | `true` | Prevents water from automatically dismounting horse riders. |
+| `smootherBoatTurning` | `true` | Reduces boat steering inertia. |
+| `fasterPoweredMinecarts` | `true` | Raises the movement speed limit on active powered rails. |
+| `poweredMinecartSpeedPercent` | `150` | Powered-rail limit relative to vanilla, from 100 to 200 percent. |
+
+Item protection is a one-time window per dropped entity, persists across
+unloads, and does not protect against non-fire damage. Minecarts retain
+vanilla acceleration and limits away from active powered rails. Horse water
+movement otherwise remains vanilla.
+Reach-around uses the vanilla block-interaction packet and normal placement
+checks; server protection or anti-cheat plugins may reject the adjusted hit.
+
 ## Installation
 
 Install Fabric Loader 0.15.11 or newer for Minecraft 1.16.5, then put the
